@@ -5,9 +5,12 @@ on:
     - cron: '0 0 * * *'
 jobs:
   build:
+    permissions:
+      contents: write
     uses: gardenlinux/package-build/.github/workflows/build.yml@main
     with:
       release: ${{ github.ref == 'refs/heads/main' }}
+      publish_release: ${{ startsWith(github.ref, 'refs/heads/rel-') }}
       build_dep: |
         gardenlinux/bp-package-ngtcp2 1.22.1-1gl0+bp2150
         gardenlinux/package-nghttp2 1.68.1-1gl0+bp2150
